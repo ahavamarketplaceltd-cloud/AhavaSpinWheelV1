@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Spin the Wheel — Set D (Bigger + B1G1 50%)</title>
+  <style>
+    :root {
+      --wheelSize: 600px;                     /* ⬅️ make even bigger if you want */
+      --labelR: calc(var(--wheelSize) * 0.10);/* radial offset for labels */
+      --cardPad: 20px;
+      --card-bg: rgba(255,255,255,0.18);
+      --shadow: 0 12px 30px rgba(2,6,23,0.20);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      text-align: center;
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: start center;
+      padding-top: 48px;
+      color: #0f172a;
+      background: linear-gradient(120deg, #4f46e5, #06b6d4, #10b981, #f59e0b);
+      background-size: 400% 400%;
+      animation: auroraShift 24s ease-in-out infinite;
+    }
+    @keyframes auroraShift {
+      0%   { background-position:   0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position:   0% 50%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body { animation: none; }
+    }
+
+    .wheel-card {
+      width: min(96vw, calc(var(--wheelSize) + var(--cardPad) * 2 + 20px));
+      margin: 0 auto;
+      padding: var(--cardPad) var(--cardPad) calc(var(--cardPad) + 4px);
+      border-radius: 20px;
+      background: var(--card-bg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid #000;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: var(--wheelSize);
+      height: var(--wheelSize);
+      margin: 0 auto;
+      isolation: isolate;
+    }
+
+    .wheel {
+      width: 100%; height: 100%; border-radius: 50%;
+      background: conic-gradient(
+        #f4e77e 0deg 45deg,
+        #3b82f6 45deg 90deg,
+        #22c55e 90deg 135deg,
+        #f59e0b 135deg 180deg,
+        #8b5cf6 180deg 225deg,
+        #06b6d4 225deg 270deg,
+        #f43f5e 270deg 315deg,
+        #7edebe 315deg 360deg
+      );
+      transition: none;
+      will-change: transform;
+      position: relative;
+      box-shadow: inset 0 0 0 8px rgba(255,255,255,0.35),
+                  inset 0 0 30px rgba(0,0,0,0.12),
+                  0 8px 20px rgba(2,6,23,0.20);
+    }
+
+    /* Angled labels (same style as your file), scaled for the bigger wheel */
+    .wheel span {
+      position: absolute; left: 50%; top: 50%;
+      transform-origin: center left;
+      font-size: 30px; color: #ffffff; font-weight: 800;
+      width: 220px; text-align: center;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.35);
+      line-height: 1.12;
+      white-space: normal;
+    }
+    .wheel span:nth-child(1){ transform: rotate(22.5deg)  translateX(var(--labelR)); }
+    .wheel span:nth-child(2){ transform: rotate(67.5deg)  translateX(var(--labelR)); }
+    .wheel span:nth-child(3){ transform: rotate(112.5deg) translateX(var(--labelR)); }
+    .wheel span:nth-child(4){ transform: rotate(157.5deg) translateX(var(--labelR)); }
+    /* Long text slice gets a touch more width for comfortable wrap */
+    .wheel span:nth-child(5){
+      transform: rotate(202.5deg) translateX(var(--labelR));
+      width: 260px;
+      font-size: 18px;
+    }
+    .wheel span:nth-child(6){ transform: rotate(247.5deg) translateX(var(--labelR)); }
+    .wheel span:nth-child(7){ transform: rotate(292.5deg) translateX(var(--labelR)); }
+    .wheel span:nth-child(8){ transform: rotate(337.5deg) translateX(var(--labelR)); }
+
+  /* replace your existing .arrow with this */
+.arrow{
+  position: absolute;
+  top: 50%;
+  right: -20px;         /* nudge outward past the rim; tweak as needed */
+  left: auto;
+  transform: translateY(-50%) rotate(-90deg);  /* point left */
+  width: 0; height: 0;
+  border-left: 16px solid transparent;
+  border-right: 16px solid transparent;
+  border-bottom: 22px solid #fff;             /* same triangle as before */
+  z-index: 10;
+  filter: drop-shadow(0 2px 4px rgba(2,6,23,.45));
+}
+
+
+    @keyframes subtleGlow {
+      0%   { filter: drop-shadow(0 0 0px rgba(255, 0, 255, 0.0)) drop-shadow(0 0 0px rgba(255, 0, 255, 0.0)); }
+      50%  { filter: drop-shadow(0 0 6px rgba(255, 0, 255, 0.85)) drop-shadow(0 0 14px rgba(255, 0, 255, 0.45)); }
+      100% { filter: drop-shadow(0 0 0px rgba(255, 0, 255, 0.0)) drop-shadow(0 0 0px rgba(255, 0, 255, 0.0)); }
+    }
+    .arrow.glow { animation: subtleGlow 1.2s ease-in-out infinite; }
+
+    button {
+      margin-top: 20px; padding: 10px 22px; font-size: 16px; font-weight: 700; letter-spacing: .2px;
+      color: white; border: none; border-radius: 9999px; cursor: pointer;
+      background: linear-gradient(135deg, rgba(15,118,110,1), rgba(79,70,229,1));
+      box-shadow: 0 8px 16px rgba(2,6,23,0.25), inset 0 1px 0 rgba(255,255,255,0.22);
+      transition: transform 160ms var(--ease-out), box-shadow 160ms var(--ease-out), filter 120ms ease-in-out, opacity 120ms ease-in-out;
+    }
+    button:hover:enabled { transform: translateY(-1px); box-shadow: 0 10px 22px rgba(2,6,23,0.30); }
+    button:active:enabled { transform: translateY(0); }
+    button:disabled { opacity: .85; cursor: not-allowed; }
+
+    #result { margin-top: 16px; font-size: 18px; font-weight: 800; min-height: 1.2em; color: #0f172a; }
+
+    .wheel { z-index: 1; }
+    .arrow { z-index: 10; }
+
+    .wheel-container { touch-action: none; }
+    .wheel {
+      user-select: none;
+      -webkit-user-drag: none;
+      -webkit-tap-highlight-color: transparent;
+      cursor: grab;
+    }
+    .wheel.dragging { cursor: grabbing; }
+
+
+    .wheel{
+  position: relative;        /* required */
+  transform-origin: 50% 50%; /* force spin around the true center */
+}
+
+/* Centered white hub */
+.hub{
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* center it */
+  width: calc(var(--wheelSize) * 0.22);
+  height: calc(var(--wheelSize) * 0.22);
+  border-radius: 50%;
+  background: #f0e0e0;
+  box-shadow: inset 0 8px 12px rgba(0,0,0,.15), 0 2px 8px rgba(0,0,0,.25);
+  z-index: 3; /* above slices, below pointer */
+}
+
+  </style>
+</head>
+<body>
+
+<div class="wheel-card">
+  <div class="wheel-container">
+    <div class="arrow"></div>
+    <div id="wheel" class="wheel">
+      <span>10% off</span>
+      <span>15% off</span>
+      <span>20% off</span>
+      <span>25% off</span>
+      <span>Buy 1 Get 1 50% Off</span>
+      <span>10% off</span>
+      <span>15% off</span>
+      <span>40% off</span>
+      <div class="hub"></div> 
+    </div>
+  </div>
+
+  <div id="result"></div>
+  <button id="spin-btn" onclick="spinWheel()">Spin</button>
+</div>
+
+<script>
+  // Updated labels: replaced "30% off" with "Buy 1 Get 1 50% Off"
+  const segments = ["10% off","15% off","20% off","25% off","Buy 1 Get 1 50% Off","10% off","15% off","40% off"];
+  const probabilities = [0.19, 0.12, 0.20, 0.10, 0.06, 0.19, 0.12, 0.02];
+  const segmentAngle = 360 / segments.length;
+
+  const ARROW_ANGLE = 0; // top center
+  const GRADIENT_TO_TRANSFORM_OFFSET = 0;
+
+  const TARGET_RPS = 1.3;
+  const MIN_DUR_MS = 5000;
+  const MAX_DUR_MS = 7000;
+  const MIN_SPINS = 6;
+
+  const SETTLE_DEG_DEFAULT = 90;
+  const SETTLE_DEG_MIN = 45;
+  const SETTLE_DEG_MAX = 120;
+  const SETTLE_MS_MIN = 480;
+  const SETTLE_MS_MAX = 700;
+
+  const mod = (n, m) => ((n % m) + m) % m;
+
+  function normalizeProbs(probs) {
+    const cleaned = probs.map(p => Math.max(0, Number(p) || 0));
+    const sum = cleaned.reduce((a,b)=>a+b, 0);
+    if (sum <= 0) throw new Error("All probabilities are zero/invalid.");
+    return cleaned.map(p => p / sum);
+  }
+
+  function pickIndexWeighted(probs) {
+    const p = normalizeProbs(probs);
+    const r = Math.random();
+    let cum = 0;
+    for (let i = 0; i < p.length; i++) {
+      cum += p[i];
+      if (r < cum) return i;
+    }
+    return p.length - 1;
+  }
+
+  let currentRotation = 0;
+  let isSpinning = false;
+
+  const wheelEl = document.getElementById("wheel");
+  const btnEl = document.getElementById("spin-btn");
+  const arrowEl = document.querySelector(".arrow");
+
+  let dragging = false;
+  let startRotationDrag = 0;
+  let angleSum = 0;
+  let lastAngle = 0;
+  let lastTime = 0;
+  let angularV = 0;
+
+  const FLICK_VELOCITY_THRESHOLD = 720; // ~2 spins/sec
+
+  function getAngleFromCenter(clientX, clientY) {
+    const rect = wheelEl.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const x = clientX - cx;
+    const y = clientY - cy;
+    return Math.atan2(y, x) * 180 / Math.PI;
+  }
+
+  function shortestDelta(a, b) {
+    let d = b - a;
+    d = ((d + 540) % 360) - 180;
+    return d;
+  }
+
+  wheelEl.addEventListener("pointerdown", (e) => {
+    if (isSpinning) return;
+    wheelEl.setPointerCapture(e.pointerId);
+    dragging = true;
+    wheelEl.classList.add("dragging");
+    wheelEl.style.transition = "none";
+
+    startRotationDrag = currentRotation;
+    angleSum = 0;
+    lastAngle = getAngleFromCenter(e.clientX, e.clientY);
+    lastTime = performance.now();
+    angularV = 0;
+  });
+
+  wheelEl.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const a = getAngleFromCenter(e.clientX, e.clientY);
+    const now = performance.now();
+
+    const d = shortestDelta(lastAngle, a);
+    angleSum += d;
+
+    const newRotation = startRotationDrag + angleSum;
+    wheelEl.style.transform = `rotate(${newRotation}deg)`;
+
+    const dt = now - lastTime;
+    if (dt > 0) {
+      angularV = (d / dt) * 1000; // deg/s
+    }
+    lastAngle = a;
+    lastTime = now;
+  });
+
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    wheelEl.classList.remove("dragging");
+    currentRotation = startRotationDrag + angleSum;
+
+    try { wheelEl.releasePointerCapture(e.pointerId); } catch {}
+
+    if (Math.abs(angularV) >= FLICK_VELOCITY_THRESHOLD) {
+      spinWheel();
+    }
+  }
+
+  wheelEl.addEventListener("pointerup", endDrag);
+  wheelEl.addEventListener("pointercancel", endDrag);
+
+  function spinWheel() {
+    if (isSpinning) return;
+    const wheel = wheelEl;
+    const resultEl = document.getElementById("result");
+    const btn = btnEl;
+    const arrow = arrowEl;
+
+    resultEl.textContent = "";
+    isSpinning = true;
+    btn.disabled = true;
+    btn.textContent = "Spinning...";
+    arrow.classList.add("glow");
+
+    const index = pickIndexWeighted(probabilities);
+    const selectedAngleGradient = index * segmentAngle + segmentAngle / 2;
+    const selectedAngleTransform = selectedAngleGradient + GRADIENT_TO_TRANSFORM_OFFSET;
+
+    const base = mod(currentRotation, 360);
+    const delta = mod(ARROW_ANGLE - selectedAngleTransform - base, 360);
+
+    const omega = TARGET_RPS * 360;
+
+    let settleDeg = clamp(
+      Math.round(SETTLE_DEG_DEFAULT + (Math.random() - 0.5) * 40),
+      SETTLE_DEG_MIN,
+      SETTLE_DEG_MAX
+    );
+    let settleMs = Math.round(lerp(SETTLE_MS_MIN, SETTLE_MS_MAX, Math.random()));
+
+    const minKByDur = Math.ceil(TARGET_RPS * ((MIN_DUR_MS - settleMs)/1000) - (delta/360) + (settleDeg/360));
+    const maxKByDur = Math.floor(TARGET_RPS * ((MAX_DUR_MS - settleMs)/1000) - (delta/360) + (settleDeg/360));
+    let kMin = Math.max(MIN_SPINS, minKByDur);
+    let kMax = Math.max(kMin, maxKByDur);
+    let k = (kMax > kMin)
+      ? Math.floor(Math.random() * (kMax - kMin + 1)) + kMin
+      : kMin;
+
+    const totalDegrees = delta + 360 * k;
+
+    if (totalDegrees <= settleDeg + 5) {
+      settleDeg = clamp(Math.floor(totalDegrees * 0.25), 20, Math.max(20, totalDegrees - 5));
+    }
+
+    const mainDegrees = totalDegrees - settleDeg;
+    const mainDurationMs = Math.round((mainDegrees / omega) * 1000);
+
+    wheel.style.transition = "none";
+    wheel.offsetHeight;
+    const phase1Target = currentRotation + mainDegrees;
+    const phase2Target = currentRotation + totalDegrees;
+
+    wheel.style.transition = `transform ${mainDurationMs}ms linear`;
+    wheel.style.transform  = `rotate(${phase1Target}deg)`;
+
+    const onPhase1End = () => {
+      wheel.removeEventListener("transitionend", onPhase1End);
+
+      wheel.style.transition = `transform ${settleMs}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+      wheel.offsetHeight;
+      wheel.style.transform = `rotate(${phase2Target}deg)`;
+
+      const onPhase2End = () => {
+        wheel.removeEventListener("transitionend", onPhase2End);
+        const normalized = mod(phase2Target, 360);
+        const pointerAngleGradient = mod(ARROW_ANGLE - GRADIENT_TO_TRANSFORM_OFFSET - normalized, 360);
+        const landedIndex = Math.floor(pointerAngleGradient / segmentAngle + 1e-9);
+        const resultText = segments[landedIndex];
+
+        document.getElementById("result").innerText = `You got: ${resultText}`;
+        arrow.classList.remove("glow");
+        launchConfetti();
+        currentRotation = phase2Target;
+
+        isSpinning = false;
+        btn.disabled = false;
+        btn.textContent = "Spin";
+      };
+
+      wheel.addEventListener("transitionend", onPhase2End, { once: true });
+    };
+
+    wheel.addEventListener("transitionend", onPhase1End, { once: true });
+  }
+
+  function clamp(v, a, b){ return Math.max(a, Math.min(b, v)); }
+  function lerp(a, b, t){ return a + (b - a) * t; }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+  function launchConfetti() {
+    const duration = 2000;
+    const end = Date.now() + duration;
+
+    const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 1000 };
+    const interval = setInterval(() => {
+      const timeLeft = end - Date.now();
+      if (timeLeft <= 0) return clearInterval(interval);
+      confetti(Object.assign({}, defaults, {
+        particleCount: 50 * (timeLeft / duration),
+        origin: { x: Math.random(), y: Math.random() - 0.2 }
+      }));
+    }, 250);
+  }
+</script>
+
+</body>
+</html>
